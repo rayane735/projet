@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حاسبة التكلفة</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="gate" class="gate" style="display:none">
+  <div class="gateBox">
+    <h1>تسجيل الدخول</h1>
+    <p class="sub">أدخل اسم المستخدم وكود التفعيل المرسل إليك</p>
+    <input type="text" id="gateUser" placeholder="اسم المستخدم" autocomplete="username">
+    <input type="password" id="gateCode" placeholder="كود التفعيل" autocomplete="current-password">
+    <div class="err" id="gateErr"></div>
+    <button class="btn" id="gateBtn">دخول</button>
+  </div>
+</div>
+<div id="calcView"><div class="wrap">
+  <section class="card">
+    <div class="hdrRow"><div class="hdrLeft"><button id="menuBtn" class="iconBtn" aria-label="menu">⋮</button><button id="langBtn" class="iconBtn" aria-label="language">🌐</button></div><h1 id="calcTitle" data-i18n="calcTitle">حاسبة التكلفة</h1><div class="hdrBtns"><button id="resetBtn" class="modeBtn">♻️ <span data-i18n="refresh">تحديث</span></button><button id="themeBtn" class="modeBtn">🌙 ليلي</button></div></div>
+    <div id="mainMenu" class="menuPop" hidden><button class="menuItem" id="goPrices" data-i18n="priceTitle">قائمة الأسعار</button><button class="menuItem" id="goPlanner" data-i18n="x_menuPlanner">مخطط المنزل</button><button class="menuItem" id="goGoods" data-i18n="x_menuGoods">تكلفة السلع</button></div>
+    <div id="langPop" class="menuPop" hidden><button class="menuItem" data-lang="ar">العربية</button><button class="menuItem" data-lang="fr">Français</button></div>
+    <p class="sub">أضف الفضاءات، واخفِ ما لا تحتاجه من الفروع لتبقى الشاشة مرتبة</p>
+
+    
+    <div id="spaces"></div>
+    <button class="addSpace" id="addSpace"><span class="plus">+</span><span data-i18n="addSpace">إضافة فضاء / عنوان رئيسي جديد</span></button>
+
+    <div class="sechead"><h2 data-i18n="extras">أعمال إضافية عامة</h2></div>
+    <div class="extras">
+      <div class="extra" data-x="d3">
+        <label class="exMain"><input type="checkbox" id="d3"><span class="check"></span><span class="label">تصميم 3D</span></label>
+        <span class="cost" id="d3Cost"></span>
+        <button class="penBtn" data-x="d3" title="تغيير السعر">✎</button>
+        <button class="xDel" data-x="d3" title="حذف العمل">🗑</button>
+      </div>
+      <div class="exEdit" data-x="d3" hidden><input class="exIn" type="number" min="0" step="100" data-x="d3"><button class="saveBtn" data-x="d3" title="حفظ">💾</button></div>
+      <div class="extra" data-x="platre">
+        <label class="exMain"><input type="checkbox" id="platre"><span class="check"></span><span class="label">Platre</span></label>
+        <span class="cost" id="platreCost"></span>
+        <button class="penBtn" data-x="platre" title="تغيير السعر">✎</button>
+        <button class="xDel" data-x="platre" title="حذف العمل">🗑</button>
+      </div>
+      <div class="exEdit" data-x="platre" hidden><input class="exIn" type="number" min="0" step="100" data-x="platre"><button class="saveBtn" data-x="platre" title="حفظ">💾</button></div>
+      <div class="extra" data-x="elec">
+        <label class="exMain"><input type="checkbox" id="elec"><span class="check"></span><span class="label">Electricite</span></label>
+        <span class="cost" id="elecCost"></span>
+        <button class="penBtn" data-x="elec" title="تغيير السعر">✎</button>
+        <button class="xDel" data-x="elec" title="حذف العمل">🗑</button>
+      </div>
+      <div class="exEdit" data-x="elec" hidden><input class="exIn" type="number" min="0" step="100" data-x="elec"><button class="saveBtn" data-x="elec" title="حفظ">💾</button></div>
+      <label class="extra"><input type="checkbox" id="other"><span class="check"></span><span class="label">عمل إضافي آخر</span></label>
+      <div class="exCustom" id="otherBox" hidden><input class="exIn" type="text" id="otherName" placeholder="اسم العمل الإضافي" maxlength="60"><input class="exIn" type="number" id="otherPrice" min="0" step="100" placeholder="السعر (DA)"><button class="saveBtn" id="otherSave" title="حفظ العمل">💾</button></div>
+      <div id="customList"></div>
+    </div>
+  </section>
+
+  <aside class="card result">
+    <div>
+      <div class="total-label" data-i18n="total">التكلفة التقديرية الإجمالية</div>
+      <div class="total" id="total">0 DA</div>
+    </div>
+    <div class="dur">
+      <span data-i18n="duration">مدة التنفيذ المتوقعة</span>
+      <span><b id="days">0</b> يوم <button class="durBtn" id="durBtn">✎ يدوي</button></span>
+    </div>
+        <div class="durMan" id="durMan" hidden><label>من (يوم)<input type="number" min="1" id="durFrom"></label><label>إلى (يوم)<input type="number" min="1" id="durTo"></label>
+    </div>
+
+    <div class="lead">
+      <h2 data-i18n="company">بيانات الشركة</h2>
+      <input type="text" id="coName" data-i18n-ph="companyName" placeholder="اسم الشركة" maxlength="60">
+      <input type="tel" id="coPhone" data-i18n-ph="companyPhone" placeholder="رقم هاتف الشركة" maxlength="15" dir="ltr">
+      <h2 style="margin-top:14px" data-i18n="customer">بيانات الزبون</h2>
+      <input type="text" id="cuName" data-i18n-ph="customerName" placeholder="اسم الزبون" maxlength="60">
+      <input type="tel" id="cuPhone" data-i18n-ph="customerPhone" placeholder="رقم هاتف الزبون" maxlength="15" dir="ltr">
+      <div class="iconRow"><button class="btn2" id="pdf" title="تحميل الفاتورة PDF">📄 PDF</button><button class="btn2" id="jpg" title="تحميل الفاتورة JPG">🖼 JPG</button></div>
+      <div id="userBar" class="userBar" hidden>
+  <span>مرحباً، <strong id="userName"></strong></span>
+  <button class="ghost" id="logoutBtn">تسجيل الخروج</button>
+</div>
+            
+      
+      <div class="err" id="err"></div>
+    </div>
+  </aside>
+</div>
+</div>
+
+<div id="priceView" hidden>
+<div class="wrap">
+  <section class="card">
+    <div class="hdrRow">
+      <div class="hdrLeft"><button id="backBtn" class="iconBtn" aria-label="back">→</button><button id="pTheme" class="iconBtn" aria-label="theme">🌙</button><button id="pRefresh" class="modeBtn">♻️ <span data-i18n="refresh">تحديث</span></button></div>
+      <h1 data-i18n="priceTitle">قائمة الأسعار</h1>
+    </div>
+    <div class="card2">
+      <div class="pCompanyRow"><input type="text" id="pName" data-i18n-ph="companyName" placeholder="اسم الشركة" maxlength="60"></div>
+      <input type="tel" id="pPhone" data-i18n-ph="companyPhone" placeholder="رقم هاتف الشركة" dir="ltr" maxlength="15" style="margin-top:8px">
+    </div>
+    <div style="margin-top:12px"><button class="addSpace" id="addItemBtn"><span class="plus">+</span><span data-i18n="addItem">إضافة عمل جديد</span></button></div>
+    <div id="itemForm" class="card2" hidden>
+      <input type="text" id="fItemName" data-i18n-ph="itemName" placeholder="اسم العمل" maxlength="80">
+      <div class="formRow"><select id="fItemUnit"><option>m²</option><option>m</option><option>unité</option><option>Autre</option></select><input type="text" id="fItemOther" placeholder="Autre" maxlength="12" hidden></div>
+      <div class="formRow"><input type="number" id="fItemPrice" min="0" step="1" placeholder="Prix (DA)"><input type="text" id="fItemNote" data-i18n-ph="note" placeholder="ملاحظة (اختيارية)" maxlength="120"></div>
+      <div class="formRow"><button id="fSave" class="btn2" data-i18n="save">حفظ</button><button id="fCancel" class="btn2" data-i18n="cancel">إلغاء</button></div>
+      <div class="err" id="fErr"></div>
+    </div>
+    <div id="priceList" class="pList"></div>
+    <div class="card2">
+      <div class="iconRow"><button class="btn2" id="pPdf">📄 PDF</button><button class="btn2" id="pJpg">🖼 JPG</button></div>
+      <div class="err" id="pErr"></div>
+    </div>
+  </section>
+</div>
+</div>
+
+<div id="plannerView" hidden>
+<div class="wrap"><section class="card">
+  <div class="hdrRow">
+    <div class="hdrLeft"><button id="plBack" class="iconBtn" aria-label="back">→</button><button id="plTheme" class="iconBtn" aria-label="theme">🌙</button><button id="plClear" class="iconBtn" aria-label="clear">🗑</button><button id="plZoomOut" class="iconBtn" aria-label="zoom out">−</button><button id="plZoomIn" class="iconBtn" aria-label="zoom in">+</button><button id="plUndo" class="iconBtn" aria-label="undo" disabled>↶</button></div>
+    <h1 data-i18n="x_plannerTitle">مخطط المنزل</h1>
+  </div>
+  <div id="plCanvas" class="plCanvas"></div>
+  <div id="plActBar" class="plActBar" hidden><button id="plActMove" class="btn2" data-i18n="x_move">تحريك</button><button id="plActRot" class="btn2" data-i18n="x_rotate">تدوير</button><button id="plActOpt" class="btn2" data-i18n="x_settings">إعدادات</button><button id="plActDel" class="btn2" data-i18n="x_del">حذف</button></div>
+  <div class="plBar">
+    <button id="plTplBtn" class="plTool" data-i18n="x_tplBtn">قوالب</button>
+    <button id="plWinBtn" class="plTool" data-i18n="x_window">نافذة</button>
+    <button id="plDoorBtn" class="plTool" data-i18n="x_door">باب</button>
+    <button id="plTextBtn" class="plTool" data-i18n="x_text">نص</button>
+    <button id="plSumBtn" class="plTool">∑ <span data-i18n="x_sum">المجموع</span></button>
+    <button id="plCutBtn" class="plTool" data-i18n="x_cutBtn">مسح جزء</button>
+  </div>
+  <div id="plMeasure" class="plMeasure" hidden><span id="plMeasTxt"></span><span class="plMeasBtns"><button id="plMeasClear" class="btn2" data-i18n="x_clearMeas">مسح</button><button id="plMeasDone" class="btn2" data-i18n="x_done">تم</button></span></div>
+  <div class="plInfo">
+    <input id="plCo" type="text" maxlength="40" data-i18n-ph="x_coName" placeholder="اسم الشركة">
+    <input id="plCoTel" type="tel" maxlength="15" data-i18n-ph="x_coTel" placeholder="رقم هاتف الشركة" dir="ltr">
+    <input id="plCu" type="text" maxlength="40" data-i18n-ph="x_cuName" placeholder="اسم الزبون">
+    <input id="plCuTel" type="tel" maxlength="15" data-i18n-ph="x_cuTel" placeholder="رقم هاتف الزبون" dir="ltr">
+  </div>
+  <div class="plExportRow"><button id="plJpg" class="btn2">🖼 <span data-i18n="x_jpg">تحميل صورة</span></button><button id="plPdf" class="btn2">📄 <span data-i18n="x_pdf">تحميل PDF</span></button></div>
+</section></div>
+</div>
+<div id="goodsView" hidden>
+<div class="wrap"><section class="card">
+  <div class="hdrRow">
+    <div class="hdrLeft"><button id="gBack" class="iconBtn" aria-label="back">→</button><button id="gTheme" class="iconBtn" aria-label="theme">🌙</button><button id="gRefresh" class="modeBtn">♻️ <span data-i18n="refresh">تحديث</span></button></div>
+    <h1 data-i18n="x_goodsTitle">تكلفة السلع</h1>
+  </div>
+  <div class="plInfo">
+    <input id="gCuName" type="text" maxlength="40" data-i18n-ph="x_cuName" placeholder="اسم الزبون">
+    <input id="gCuPhone" type="tel" maxlength="15" data-i18n-ph="x_cuTel" placeholder="رقم هاتف الزبون" dir="ltr">
+  </div>
+  <div class="gAddRow"><button id="gAdd" class="btn" data-i18n="x_addGood">＋ إضافة سلعة</button></div>
+  <div id="gList" class="gList"></div>
+  <div class="gTotal"><span data-i18n="x_totalGenHdr">المجموع الكلي</span><b id="gTotal">0 DA</b></div>
+  <div class="plExportRow"><button id="gJpg" class="btn2">🖼 <span data-i18n="x_jpg">تحميل صورة</span></button><button id="gPdf" class="btn2">📄 <span data-i18n="x_pdf">تحميل PDF</span></button></div>
+</section></div>
+</div>
+<div id="plSheet" class="plSheet" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="prices.js"></script>
+<script src="i18n-extra.js"></script>
+<script src="planner.js"></script>
+<script src="goods.js"></script>
+</body>
+</html>
