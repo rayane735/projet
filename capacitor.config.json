@@ -1,8 +1,1 @@
-{
-	"appId": "com.tashteeb.costcalculator",
-	"appName": "حاسبة التكلفة",
-	"webDir": "www",
-	"server": {
-		"androidScheme": "https"
-	}
-}
+
