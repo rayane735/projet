@@ -388,3 +388,27 @@ body.light .total{color:#fff;background:none;-webkit-text-fill-color:#fff}
 body.light .result>div:first-child{background:#173a8f;border-radius:14px;padding:18px}
 body.light input:focus,body.light select:focus{border-color:var(--gold)}
 body.light button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* النهاري: رمادي فاتح بدل الأبيض */
+body.light{--bg:#e3e6ea;--card:#eef0f3;--line:#d3d8df}
+body.light .card,body.light .menu,body.light .mi,body.light .extra,body.light .gateBox,body.light .userBar,body.light .tbBtn,body.light .tbList,body.light .tbItem,body.light .menuPop,body.light .unitPop,body.light .pList,body.light .plBox,body.light .plTotalRow,body.light .gRow,body.light .gTotal{background:#eef0f3}
+body.light .space,body.light .branch,body.light .card2,body.light .pItem{background:#e8ebef}
+body.light input,body.light select,body.light .dims input,body.light .exIn,body.light .spTitle,body.light .lead input,body.light .gateBox input,body.light .manIn,body.light .card2 input,body.light .card2 select,body.light .unitIn,body.light .plInfo input{background:#f7f8fa}
+body.light .acc,body.light .spTog,body.light button.spTog[aria-expanded],body.light button.acc[aria-expanded]{background:#dfe7fb;border-color:#b9c9f5;color:var(--gold2)}
+body.light .addSpace{border-color:#9fb0cf}
+
+/* النهاري: رمادي أغمق */
+body.light{--bg:#bcc2ca;--card:#d3d8de;--line:#aab1bb;--muted:#465064;--gold:#174bd1;--gold2:#123a9e}
+body.light .card,body.light .menu,body.light .mi,body.light .extra,body.light .gateBox,body.light .userBar,body.light .tbBtn,body.light .tbList,body.light .tbItem,body.light .menuPop,body.light .unitPop,body.light .pList,body.light .plBox,body.light .plTotalRow,body.light .gRow,body.light .gTotal{background:#d3d8de}
+body.light .space,body.light .branch,body.light .card2,body.light .pItem{background:#c9cfd7}
+body.light input,body.light select,body.light .dims input,body.light .exIn,body.light .spTitle,body.light .lead input,body.light .gateBox input,body.light .manIn,body.light .card2 input,body.light .card2 select,body.light .unitIn,body.light .plInfo input{background:#e2e6eb}
+body.light input::placeholder{color:#566074}
+body.light .check{border-color:#77808f}
+body.light .acc,body.light .spTog,body.light button.spTog[aria-expanded],body.light button.acc[aria-expanded]{background:#bccaf0;border-color:#8ea5e0}
+body.light .addSpace{border-color:#6f7f9f}
+
+/* النهاري: رمادي متوسط (الاختيار النهائي) */
+body.light{--bg:#c4c8ce;--card:#d5d8dd;--line:#adb2ba}
+body.light .card,body.light .menu,body.light .mi,body.light .extra,body.light .gateBox,body.light .userBar,body.light .tbBtn,body.light .tbList,body.light .tbItem,body.light .menuPop,body.light .unitPop,body.light .pList,body.light .plBox,body.light .plTotalRow,body.light .gRow,body.light .gTotal{background:#d5d8dd}
+body.light .space,body.light .branch,body.light .card2,body.light .pItem{background:#cdd1d7}
+body.light .plCanvas{background-color:#d9dce1}
