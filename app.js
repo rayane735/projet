@@ -134,8 +134,8 @@ document.getElementById('gateBtn').addEventListener('click', async () => {
 
 (function initTheme() {
   const btn = document.getElementById('themeBtn');
-  let light = false;
-  try { light = localStorage.getItem('cc_theme') === 'light'; } catch (e) {}
+  let light = true;
+  try { light = localStorage.getItem('cc_theme') !== 'dark'; } catch (e) {}
   const apply = on => {
     document.body.classList.toggle('light', on);
     btn.textContent = on ? '🌙 ليلي' : '☀️ نهاري';

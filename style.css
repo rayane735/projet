@@ -368,3 +368,23 @@ body.light .plInfo input{background:#ffffff}
 .gTotal b{font-size:18px;direction:ltr;color:var(--text)}
 .gFormBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
 body.light .gRow,body.light .gTotal{background:#ffffff}
+
+/* ===== المظهر الجديد: فاتح، عصري ونقي ===== */
+body.light{--bg:#f3f5f8;--card:#fff;--line:#e3e8ef;--gold:#1f5eff;--gold2:#1747c4;--text:#152033;--muted:#647089;color-scheme:light;background:var(--bg)}
+body.light .card{border-radius:18px;box-shadow:0 1px 3px rgba(21,32,51,.07)}
+body.light .space,body.light .branch,body.light .card2,body.light .pItem{background:#f8fafc;border-color:var(--line)}
+body.light .gate{background:var(--bg)}
+body.light h1,body.light .spNum,body.light .mi.sel,body.light .userBar strong,body.light .themeBtn,body.light .acc,body.light .spTog,body.light .penBtn,body.light .pen{color:var(--gold2)}
+body.light .sub,body.light .netnote{color:var(--muted)}
+body.light .bsub,body.light .cost,body.light .dur b{color:var(--gold2)}
+body.light .branch.on{border-color:var(--gold);background:#f2f6ff}
+body.light .branch.on .check::after,body.light .extra input:checked~.check::after{color:#fff}
+body.light .check{border-color:#b8c2d1}
+body.light .branch.on .check,body.light .extra input:checked~.check{background:var(--gold);border-color:var(--gold)}
+body.light .mi:hover,body.light .tbItem:hover,body.light .spTog:hover,body.light .acc:hover,body.light .addBr:hover,body.light .menuItem:hover,body.light .iconBtn:hover,body.light .addSpace:hover{background:#eaf0ff}
+body.light .btn,body.light .saveBtn,body.light .sendIcon{background:var(--gold);color:#fff;border-color:var(--gold)}
+body.light .total-label{color:#c9d8ff}
+body.light .total{color:#fff;background:none;-webkit-text-fill-color:#fff}
+body.light .result>div:first-child{background:#173a8f;border-radius:14px;padding:18px}
+body.light input:focus,body.light select:focus{border-color:var(--gold)}
+body.light button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
